@@ -1,0 +1,27 @@
+{
+  "name": "courserank-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "packageManager": "pnpm@10.14.0",
+  "scripts": {
+    "dev": "turbo dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "dev:web": "turbo dev --filter=@courserank/web",
+    "dev:api": "turbo dev --filter=@courserank/api",
+    "build:web": "turbo build --filter=@courserank/web",
+    "build:api": "turbo build --filter=@courserank/api",
+    "lint:web": "turbo lint --filter=@courserank/web",
+    "lint:api": "turbo lint --filter=@courserank/api",
+    "preview:web": "pnpm --filter @courserank/web preview",
+    "db:generate": "pnpm --filter @courserank/api db:generate",
+    "db:migrate": "pnpm --filter @courserank/api db:migrate"
+  },
+  "devDependencies": {
+    "turbo": "^2.5.5"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

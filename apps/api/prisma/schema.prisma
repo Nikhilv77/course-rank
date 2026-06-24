@@ -1,0 +1,78 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CourseRisk {
+  LOW
+  MEDIUM
+  WATCH
+}
+
+model User {
+  id           String        @id @default(cuid())
+  clerkUserId  String        @unique
+  email        String?
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  savedCourses SavedCourse[]
+}
+
+model Provider {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  website   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  courses   Course[]
+}
+
+model Course {
+  id             String          @id @default(cuid())
+  providerId     String
+  title          String
+  slug           String          @unique
+  category       String
+  feeInr         Int
+  durationWeeks  Int
+  outcomeSummary String?
+  score          Int             @default(0)
+  risk           CourseRisk      @default(MEDIUM)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  provider       Provider        @relation(fields: [providerId], references: [id], onDelete: Cascade)
+  signals        RankingSignal[]
+  savedBy        SavedCourse[]
+
+  @@index([category])
+  @@index([score])
+  @@index([risk])
+}
+
+model RankingSignal {
+  id        String   @id @default(cuid())
+  courseId  String
+  label     String
+  weight    Int
+  score     Int
+  note      String?
+  createdAt DateTime @default(now())
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@index([courseId])
+}
+
+model SavedCourse {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, courseId])
+}
