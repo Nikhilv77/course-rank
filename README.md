@@ -17,7 +17,7 @@ docs/
 
 ## Tech Stack
 
-- Frontend: React, TypeScript, Vite, Tailwind CSS, Framer Motion
+- Frontend: React, TypeScript, Vite, Tailwind CSS, Clerk
 - Backend: NestJS and TypeScript, to be scaffolded in `apps/api`
 - Database: PostgreSQL with Prisma
 - Search: Typesense

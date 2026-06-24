@@ -2,18 +2,24 @@
 
 React frontend for CourseRank.
 
+The app is currently auth-only and uses Clerk for sign-in/sign-up.
+
 ## Run
 
 ```sh
-corepack pnpm dev
+pnpm dev
 ```
 
 From the monorepo root, use:
 
 ```sh
-corepack pnpm dev:web
+pnpm dev:web
 ```
 
 ## Environment
 
-Copy `.env.example` to `.env.local` and fill values when services are connected.
+Copy `.env.example` to `.env.local` and add your Clerk publishable key.
+
+```txt
+VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
+```
