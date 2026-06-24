@@ -1,4 +1,4 @@
-import { Show, SignIn, UserButton, useUser } from '@clerk/react'
+import { SignIn } from '@clerk/react'
 
 function CourseRankLogo() {
   return (
@@ -24,39 +24,15 @@ function SetupRequiredCard() {
   return (
     <div className="w-full max-w-[30rem] rounded-[1.75rem] border border-purple-100 bg-white p-6 shadow-[0_22px_70px_rgba(88,28,135,0.08)]">
       <p className="text-sm font-black text-purple-700">Clerk setup required</p>
-
       <h1 className="mt-2 text-3xl font-black leading-[1.05] tracking-[-0.055em] text-slate-950">
         Add your publishable key.
       </h1>
-
       <p className="mt-3 text-sm font-semibold leading-6 text-slate-600">
         Create a Clerk app, then add the key to <code>apps/web/.env.local</code>.
       </p>
-
       <pre className="mt-5 overflow-x-auto rounded-2xl bg-slate-950 p-4 text-sm font-bold text-purple-50">
         VITE_CLERK_PUBLISHABLE_KEY=pk_test_...
       </pre>
-    </div>
-  )
-}
-
-function SignedInPanel() {
-  const { user } = useUser()
-  const name = user?.firstName ?? user?.primaryEmailAddress?.emailAddress ?? 'there'
-
-  return (
-    <div className="w-full max-w-[30rem] rounded-[1.75rem] border border-purple-100 bg-white p-6 text-center shadow-[0_22px_70px_rgba(88,28,135,0.08)]">
-      <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-purple-50 text-purple-700">
-        <UserButton />
-      </div>
-
-      <h1 className="mt-5 text-3xl font-black tracking-[-0.055em] text-slate-950">
-        Welcome, {name}.
-      </h1>
-
-      <p className="mt-3 text-sm font-semibold leading-6 text-slate-600">
-        Authentication is working. The product dashboard will be built here next.
-      </p>
     </div>
   )
 }
@@ -127,30 +103,14 @@ function LoginPage({ clerkConfigured }: { clerkConfigured: boolean }) {
 
           <div className="mx-auto w-full max-w-[34rem]">
             <div className="mb-5 text-center">
-              <p className="text-sm font-black uppercase tracking-[0.14em] text-purple-700">
-                Account access
-              </p>
+              <p className="text-sm font-black uppercase tracking-[0.14em] text-purple-700">Account access</p>
               <h2 className="mt-2 text-3xl font-black tracking-[-0.055em] text-slate-950">
                 Welcome to CourseRank
               </h2>
-              <p className="mt-2 text-sm font-semibold text-slate-500">
-                Sign in or create an account to continue.
-              </p>
+              <p className="mt-2 text-sm font-semibold text-slate-500">Sign in or create an account to continue.</p>
             </div>
 
-            {clerkConfigured ? (
-              <>
-                <Show when="signed-out">
-                  <SignIn routing="hash" appearance={clerkAppearance} />
-                </Show>
-
-                <Show when="signed-in">
-                  <SignedInPanel />
-                </Show>
-              </>
-            ) : (
-              <SetupRequiredCard />
-            )}
+            {clerkConfigured ? <SignIn routing="hash" appearance={clerkAppearance} /> : <SetupRequiredCard />}
           </div>
         </section>
       </div>
